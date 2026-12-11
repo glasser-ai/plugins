@@ -24,6 +24,16 @@ your browser to sign in.
 /plugin install glasser@glasser
 ```
 
+### Gemini CLI
+
+```bash
+gemini extensions install https://github.com/glasser-ai/plugins
+```
+
+The extension connects to the hosted Glasser MCP server. Use Gemini CLI's
+OAuth sign-in flow when prompted. The Gemini extension has its own version
+in `gemini-extension.json`.
+
 ### Any supported agent
 
 ```bash
