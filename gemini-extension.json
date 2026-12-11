@@ -1,0 +1,11 @@
+{
+  "name": "glasser",
+  "version": "0.1.0",
+  "description": "Research people, companies, markets, SEO, social media and the web through Glasser's hosted data tools. Review current prices before any paid request.",
+  "mcpServers": {
+    "glasser": {
+      "httpUrl": "https://api.glasser.ai/mcp?utm_source=glasser-gemini-cli&utm_medium=plugin"
+    }
+  },
+  "contextFileName": "GEMINI.md"
+}

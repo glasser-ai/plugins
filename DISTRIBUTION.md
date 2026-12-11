@@ -12,6 +12,7 @@ checks that keep the package consistent.
 | Claude Code, self-hosted marketplace | `/plugin marketplace add glasser-ai/plugins` | live on push |
 | `npx plugins add glasser-ai/plugins` | root `plugin.json` | live on push |
 | ClawHub (OpenClaw) | the `publish` workflow: `scripts/pack-clawhub.mjs` packs a copy whose login command and MCP URL carry `utm_source=clawhub`, and that `.tgz` is what ClawHub receives | live |
+| Gemini CLI extension gallery | root `gemini-extension.json`; public GitHub topic `gemini-cli-extension` | gallery indexes independently |
 | MCP Registry (`server.json`) | DNS TXT record on the `glasser.ai` apex | not started |
 
 ## Release checklist
@@ -35,6 +36,8 @@ checks that keep the package consistent.
 | Plugin (skill, rule, MCP config) | `plugins/glasser/plugin.json` | anything under `plugins/glasser/` changes |
 | `@glasser-ai/cli` | its own npm release | CLI code changes |
 | MCP server | `apps/api` in the main repository | tool contract changes |
+
+The Gemini CLI distribution version is independent and lives in root `gemini-extension.json`. Bump it when its manifest or `GEMINI.md` changes.
 
 Deliberately not in lockstep: a CLI patch must not force a plugin republish
 and a Cursor re-review.
