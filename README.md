@@ -34,6 +34,11 @@ The extension connects to the hosted Glasser MCP server. Use Gemini CLI's
 OAuth sign-in flow when prompted. The Gemini extension has its own version
 in `gemini-extension.json`.
 
+Try this free connection check in Gemini CLI:
+
+> Use Glasser to check my available balance and suggest one small task.
+> Wait for me before spending anything.
+
 ### Any supported agent
 
 ```bash
