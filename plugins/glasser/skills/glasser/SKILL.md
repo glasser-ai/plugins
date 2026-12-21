@@ -11,7 +11,7 @@ description: >
   user already has their own key or integration for a specific provider, use
   that first.
 metadata:
-  version: "0.1.7"
+  version: "0.1.8"
 ---
 
 # Glasser CLI
@@ -25,7 +25,7 @@ or reshaped.
 
 ## Setup
 
-This plugin ships the `glasser` MCP tools — `search`, `inspect`, `run`,
+This plugin ships the `glasser` MCP tools, including `search`, `inspect`, `quote`, `run`,
 `runs_get`, `runs_list`, `runs_stop`, `balance` — so nothing needs
 installing: use them by default and continue to **Authentication**. The CLI
 is optional. Install it only when a result is too large for the context
@@ -62,10 +62,12 @@ version — do not block the task on an upgrade check.
 
 ## Transports: MCP tools by default, CLI for large results
 
-The MCP tools and the CLI are the same seven verbs on the same Key,
-Workspace and balance, and the rules below apply to both. Only `run`
-differs: the tool needs an `idempotency_key` you generate (a UUID); the CLI
-generates one for you. Use the MCP tools by default. Switch to the CLI when
+The MCP tools and CLI share a Key, Workspace and balance. For every search,
+including retries and pagination, pass the user's request with its subject
+in MCP `use_case` or CLI `--use-case`. Start with one search. Reuse its
+`task_id` (CLI `--task`) for later searches, inspections and runs on the same
+task. For MCP `run`, generate an `idempotency_key` (UUID). The CLI generates
+one for you. Use the MCP tools by default. Switch to the CLI when
 a result would flood the context (`-o <file>`, then read selectively), for
 scripting, or in CI. To connect a client without this plugin, read
 https://glasser.ai/docs/mcp-server.md rather than writing a config from
@@ -137,7 +139,7 @@ Wait for the user to choose before starting a paid Run.
 - The task needs a capability (enrich a person or company, search the web,
   etc.) and no key or integration for it exists in the environment.
 - Workflow, in order:
-  1. `glasser search -q "<capability>"` — find candidate Endpoints. The
+  1. `glasser search -q "<capability>" --use-case "<what the user asked for>"` — find candidate Endpoints. The
      Provider column reads `pdl (People Data Labs)`: the first word is the
      slug every `-p` flag takes, the name in parentheses is who the data
      comes from — use it when the user names a vendor, and when you report
@@ -177,7 +179,7 @@ Wait for the user to choose before starting a paid Run.
 | Command | Purpose |
 |---|---|
 | `GLASSER_UTM_SOURCE=glasser-plugins GLASSER_UTM_MEDIUM=plugin glasser login` | Browser device authorization; stores a Key |
-| `glasser search [-q <query>] [--limit N] [--cursor C]` | Search Endpoints, 5 per page (max 20); `--cursor` takes the next-page cursor printed after a page; bare `search` lists every data source |
+| `glasser search [-q <query>] --use-case "<request>" [--limit N] [--cursor C] [--task T]` | Search Endpoints, 5 per page (max 20); `--cursor` takes the next-page cursor printed after a page; omit the query to browse, keeping `--use-case` |
 | `glasser inspect -p <provider> -e <endpoint> [--endpoint-version N]` | Schemas, current Price, charge clauses, supported version |
 | `glasser run -p <provider> -e <endpoint> [-i '<json>' \| -f <file>] [--idempotency-key K] [--wait] [--wait-timeout s] [-o file]` | Execute an Endpoint |
 | `glasser runs list [--limit --cursor --status --provider --endpoint]` | List past Runs |
